@@ -43,14 +43,14 @@ export default function LearnAboutUsPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="rounded-3xl overflow-hidden border border-[#E7DAC8] shadow-lg bg-[#F4ECE0] relative aspect-4/3">
+            <div className="rounded-3xl overflow-hidden border border-white/25 shadow-lg bg-[#14321D] relative aspect-[5/4]">
               <img
-                src="/images/heritage_banner.jpg"
-                alt="K&L Spices Stone-Milling Craft"
+                src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
+                alt="K&L Chef seasoning stew with Dried Yellow Habanero Pepper"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_15%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#FAF4E8]">
                 <span className="inline-flex items-center gap-1.5 font-montserrat font-bold">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -59,6 +59,16 @@ export default function LearnAboutUsPage() {
               </div>
             </div>
           </motion.div>
+        </div>
+
+        {/* Full Pantry Lineup Showcase Banner */}
+        <div className="rounded-3xl overflow-hidden border border-white/20 shadow-xl bg-[#14321D]">
+          <img
+            src="/assets/aistudio/K_L_fde72945.png"
+            alt="K&L Spices Signature Jars & Ground Pantry Collection"
+            referrerPolicy="no-referrer"
+            className="w-full aspect-[2/1] object-cover"
+          />
         </div>
 
         {/* 4 Pillar Milestones */}

@@ -144,7 +144,7 @@ export function BrandHeritage() {
                 damping: 22,
                 mass: 0.9,
               }}
-              className="relative w-full h-[320px] sm:h-[380px] lg:h-[400px] rounded-3xl overflow-hidden border-2 border-[#E7DAC8] shadow-[0_20px_50px_-15px_rgba(53,22,14,0.18)] bg-[#F4ECE0] group"
+              className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-[380px] lg:h-[420px] rounded-3xl overflow-hidden border-2 border-[#E7DAC8] shadow-[0_20px_50px_-15px_rgba(53,22,14,0.18)] bg-[#14321D] group"
             >
               <motion.div
                 style={{
@@ -154,10 +154,10 @@ export function BrandHeritage() {
                 className="w-full h-full relative will-change-transform"
               >
                 <img
-                  src="/images/heritage_banner.jpg"
-                  alt="K&L Artisanal Stone-Milled Heritage Spices"
+                  src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
+                  alt="K&L Chef seasoning stew with Dried Yellow Habanero Pepper"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-[50%_15%] transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.div>
 
@@ -269,6 +269,16 @@ export function BrandHeritage() {
             <p className="mt-2 text-sm text-white/85">
               {t.heritage.b2bDesc}
             </p>
+          </div>
+
+          {/* Official Full-Range K&L Botanical Collection Visual */}
+          <div className="max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-[#14321D]">
+            <img
+              src="/assets/aistudio/K_L_fde72945.png"
+              alt="K&L Spices Full Pantry Range — Pepper Soup, Yaji Suya, Nigerian Native Soup & Dried Yellow Habanero"
+              referrerPolicy="no-referrer"
+              className="w-full aspect-[2/1] object-cover"
+            />
           </div>
 
           <form

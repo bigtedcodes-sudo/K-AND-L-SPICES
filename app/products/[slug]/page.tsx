@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${product.name} | K&L Spices Heritage Seasoning`,
       description: `${product.subtitle}. Price: ${product.priceDisplay}. Direct WhatsApp fulfillment desk dispatch.`,
-      images: [product.dishImage || '/images/heritage_banner.jpg'],
+      images: [product.dishImage || '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png'],
     },
     twitter: {
       card: 'summary_large_image',

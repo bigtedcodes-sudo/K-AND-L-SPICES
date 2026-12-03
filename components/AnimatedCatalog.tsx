@@ -112,14 +112,24 @@ function ProductCard({
         }}
         className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full p-1.5 bg-[#FAF4E8] border-2 border-[#E7DAC8] shadow-[0_20px_40px_-10px_rgba(53,22,14,0.32)] group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-300 z-10 will-change-transform"
       >
-        <div className="w-full h-full rounded-full overflow-hidden relative shadow-inner bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_72%,#E4D5BF_100%)]">
+        <div
+          className={`w-full h-full rounded-full overflow-hidden relative shadow-inner ${
+            activeSlide.backdrop === 'banner'
+              ? 'bg-[#13301C]'
+              : 'bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_72%,#E4D5BF_100%)]'
+          }`}
+        >
           <motion.div
             style={{
               scale: smoothScale,
               y: smoothImageY,
             }}
             className={`w-full h-full relative will-change-transform flex items-center justify-center ${
-              activeSlide.backdrop === 'cutout' ? 'p-2.5' : ''
+              activeSlide.backdrop === 'cutout'
+                ? 'p-2.5'
+                : activeSlide.backdrop === 'banner'
+                ? 'p-1'
+                : ''
             }`}
           >
             <AnimatePresence mode="wait">
@@ -135,7 +145,9 @@ function ProductCard({
                 className={
                   activeSlide.backdrop === 'cutout'
                     ? 'w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500'
-                    : 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-500'
+                    : activeSlide.backdrop === 'banner'
+                    ? 'w-full h-full object-contain group-hover:scale-105 transition-transform duration-500'
+                    : `w-full h-full object-cover ${activeSlide.focusClass || 'object-center'} group-hover:scale-110 transition-transform duration-500`
                 }
               />
             </AnimatePresence>

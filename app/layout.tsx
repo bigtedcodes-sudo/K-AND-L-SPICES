@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/heritage_banner.jpg',
-        width: 1200,
-        height: 675,
+        url: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+        width: 1402,
+        height: 1122,
         alt: 'K&L Spices Artisanal Heritage Seasonings',
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'K&L Spices | Artisanal West African Heritage Spices',
     description:
       'Artisanal West African heritage seasonings stone-milled in small batches. Order directly via WhatsApp.',
-    images: ['/images/heritage_banner.jpg'],
+    images: ['/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png'],
   },
   icons: {
     icon: '/images/kl_logo_botanical.png',

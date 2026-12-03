@@ -135,7 +135,11 @@ export function LuxuryHero() {
                 <div
                   onClick={() => setLightboxOpen(true)}
                   title="Click to inspect in 3.5x Macro Studio Lightbox"
-                  className="relative z-10 w-full h-full rounded-full overflow-hidden border-3 sm:border-4 border-[#FAF4E8] shadow-inner bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_70%,#E4D5BF_100%)] cursor-zoom-in group"
+                  className={`relative z-10 w-full h-full rounded-full overflow-hidden border-3 sm:border-4 border-[#FAF4E8] shadow-inner ${
+                    activeSlide?.backdrop === 'banner'
+                      ? 'bg-[#13301C]'
+                      : 'bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_70%,#E4D5BF_100%)]'
+                  } cursor-zoom-in group`}
                 >
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -145,21 +149,27 @@ export function LuxuryHero() {
                       exit={{ opacity: 0, scale: 1.04 }}
                       transition={{ duration: 0.3 }}
                       className={`w-full h-full relative flex items-center justify-center ${
-                        activeSlide?.backdrop === 'cutout' ? 'p-5 sm:p-8' : ''
+                        activeSlide?.backdrop === 'cutout'
+                          ? 'p-5 sm:p-8'
+                          : activeSlide?.backdrop === 'banner'
+                          ? 'p-2 sm:p-3'
+                          : ''
                       }`}
                     >
                       <img
                         src={
-                          viewMode === 'secondary' && currentSpice.secondaryImage
-                            ? currentSpice.secondaryImage
-                            : currentSpice.dishImage || '/images/jollof_dish.jpg'
+                          activeSlide?.url ||
+                          currentSpice.dishImage ||
+                          '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'
                         }
                         alt={currentSpice.name}
                         referrerPolicy="no-referrer"
                         className={
                           activeSlide?.backdrop === 'cutout'
                             ? 'w-full h-full object-contain mix-blend-multiply drop-shadow-[0_12px_20px_rgba(53,22,14,0.16)]'
-                            : 'w-full h-full object-cover rounded-full'
+                            : activeSlide?.backdrop === 'banner'
+                            ? 'w-full h-full object-contain'
+                            : `w-full h-full object-cover rounded-full ${activeSlide?.focusClass || 'object-center'}`
                         }
                       />
                       {/* Gentle ceramic glaze sheen overlay */}
@@ -203,9 +213,11 @@ export function LuxuryHero() {
                       >
                         <span className="w-4 h-4 rounded-full overflow-hidden shrink-0 border border-white/50 block bg-[#EFE5D4]">
                           <img
-                            src={spice.dishImage || '/images/jollof_dish.jpg'}
+                            src={spice.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt=""
                             className={`w-full h-full object-cover ${
+                              getProductImages(spice)[0]?.focusClass || 'object-center'
+                            } ${
                               getProductImages(spice)[0]?.backdrop === 'cutout'
                                 ? 'mix-blend-multiply'
                                 : ''
@@ -237,7 +249,7 @@ export function LuxuryHero() {
                         : 'hover:text-[#FAF4E8]'
                     }`}
                   >
-                    Spice Bowl
+                    {currentSlides[0]?.label || 'Studio Jar'}
                   </button>
                   <span aria-hidden="true" className="text-[#FAF4E8]/30">·</span>
                   <button
@@ -248,7 +260,7 @@ export function LuxuryHero() {
                         : 'hover:text-[#FAF4E8]'
                     }`}
                   >
-                    Pouch &amp; Detail
+                    {currentSlides[1]?.label || 'Showcase & Detail'}
                   </button>
                 </div>
               )}

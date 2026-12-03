@@ -194,12 +194,35 @@ export default function MediaAndKitchenPage() {
                     className="group cursor-pointer rounded-3xl overflow-hidden bg-[#1D0F0A] border border-[#E7DAC8] shadow-md hover:shadow-xl transition-all flex flex-col justify-between aspect-[9/14] relative"
                   >
                     {/* Poster Visual */}
-                    <img
-                      src={reel.posterImage}
-                      alt={reel.title}
-                      referrerPolicy="no-referrer"
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    {reel.posterImage.includes('K_L__') ||
+                    reel.posterImage.includes('K_L_fde72945') ? (
+                      <>
+                        <img
+                          src={reel.posterImage}
+                          alt=""
+                          aria-hidden="true"
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-55"
+                        />
+                        <img
+                          src={reel.posterImage}
+                          alt={reel.title}
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-contain px-2 group-hover:scale-105 transition-transform duration-700"
+                        />
+                      </>
+                    ) : (
+                      <img
+                        src={reel.posterImage}
+                        alt={reel.title}
+                        referrerPolicy="no-referrer"
+                        className={`absolute inset-0 w-full h-full object-cover ${
+                          reel.posterImage.includes('Chef_Sprinkling')
+                            ? 'object-[50%_15%]'
+                            : 'object-center'
+                        } group-hover:scale-105 transition-transform duration-700`}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/25 to-black/45 pointer-events-none" />
 
                     {/* Top Meta & Play Trigger */}
@@ -267,8 +290,23 @@ export default function MediaAndKitchenPage() {
         </section>
 
         {/* SECTION 2: Shoppable Chef Recipes with One-Tap "Add All to Bag" */}
-        <section id="recipes" className="py-16 sm:py-24 bg-transparent border-y border-white/12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section
+          id="recipes"
+          className="relative py-16 sm:py-24 bg-[#173A22] border-y border-white/12 overflow-hidden"
+        >
+          {/* Atmospheric Kitchen Culinary Background */}
+          <img
+            src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[50%_20%] opacity-22"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#173A22]/85 via-[#1C472A]/78 to-[#14321D]/92"
+          />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#A8D5B5] font-bold font-montserrat mb-1.5">
@@ -321,42 +359,42 @@ export default function MediaAndKitchenPage() {
                     className="bg-white text-[#35160E] rounded-3xl border border-white/25 shadow-[0_18px_45px_-15px_rgba(0,0,0,0.38)] overflow-hidden flex flex-col justify-between"
                   >
                     <div>
-                      {/* Top Dish Image */}
-                      <div className="relative h-60 sm:h-68 w-full overflow-hidden bg-[#EFE5D4]">
+                      {/* Top Uncropped Showcase Banner */}
+                      <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#173A22]">
                         <img
                           src={recipe.image}
                           alt={recipe.title}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
-                        <div className="absolute bottom-4 left-5 right-5 text-[#FAF4E8]">
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#FAF4E8]/85 mb-1">
-                            <span>{recipe.category}</span>
-                            <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
-                              {recipe.prepTime}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1">
-                              <Users className="w-3 h-3" />
-                              {recipe.servings}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1">
-                              <Flame className="w-3 h-3 text-[#FAF4E8]" />
-                              {recipe.heatLevel}
-                            </span>
-                          </div>
-                          <h3 className="font-montserrat text-xl sm:text-2xl font-bold leading-snug">
-                            {recipe.title}
-                          </h3>
-                        </div>
                       </div>
 
                       {/* Recipe Body */}
                       <div className="p-6 space-y-5">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#2C5E3B] mb-1.5 font-montserrat uppercase tracking-wider">
+                            <span>{recipe.category}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 text-[#35160E]/70">
+                              <Clock className="w-3 h-3" />
+                              {recipe.prepTime}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 text-[#35160E]/70">
+                              <Users className="w-3 h-3" />
+                              {recipe.servings}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 text-[#6B1713]">
+                              <Flame className="w-3 h-3" />
+                              {recipe.heatLevel}
+                            </span>
+                          </div>
+                          <h3 className="font-montserrat text-xl sm:text-2xl font-bold text-[#35160E] leading-snug">
+                            {recipe.title}
+                          </h3>
+                        </div>
+
                         <p className="text-sm text-[#35160E]/80 italic">
                           &ldquo;{recipe.subtitle}&rdquo;
                         </p>

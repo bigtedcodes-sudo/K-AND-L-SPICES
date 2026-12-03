@@ -59,8 +59,8 @@ export const CULINARY_REELS: CulinaryReel[] = [
     durationSeconds: 15,
     chefOrSource: 'Chef Tunde Adeyemi · Test Kitchen',
     location: 'Victoria Island, Lagos',
-    posterImage: '/images/hero_jollof_platter_1794402215839.jpg',
-    accentImage: '/images/jollof_dish.jpg',
+    posterImage: '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png',
+    accentImage: '/assets/aistudio/K_L__1__653b67cc.png',
     summary:
       'See how blooming Jollof Rice Spice Mix and pure allium powders in sizzling tomato reduction builds firewood depth without artificial bouillon cubes.',
     spiceIds: ['sku-jollof', 'sku-white-onion', 'sku-chilli-powder'],
@@ -90,7 +90,7 @@ export const CULINARY_REELS: CulinaryReel[] = [
     durationSeconds: 15,
     chefOrSource: 'Mai Suya Musa Atelier',
     location: 'Kano -> Lagos Pop-Up',
-    posterImage: '/images/hero_suya_platter_1794402216427.jpg',
+    posterImage: '/assets/aistudio/K_L__2__1823f337.png',
     accentImage: '/assets/aistudio/Suya_pepper_17c114ee.jpeg',
     summary:
       'Double-coat basted beef sirloin ribbons in stone-ground toasted peanut Yaji and heirloom garlic powder over glowing hardwood charcoal.',
@@ -121,8 +121,8 @@ export const CULINARY_REELS: CulinaryReel[] = [
     durationSeconds: 18,
     chefOrSource: 'Chef Adaora Nwachukwu',
     location: 'Enugu & Port Harcourt',
-    posterImage: '/images/hero_native_soup_1794402217362.jpg',
-    accentImage: '/assets/aistudio/pepper_soup_spice_0474cc74.jpeg',
+    posterImage: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+    accentImage: '/assets/aistudio/K_L__3__fab5fab7.png',
     summary:
       'Gentle aromatics infusion using stone-crushed Ehuru, Uda, and golden Nsukka yellow habanero flakes for crystal-clear restorative broth.',
     spiceIds: ['sku-pepper-soup', 'sku-yellow-habanero', 'sku-native-soup'],
@@ -152,8 +152,8 @@ export const CULINARY_REELS: CulinaryReel[] = [
     durationSeconds: 22,
     chefOrSource: 'K&L Quality & Milling Team',
     location: 'Kaduna Millworks, Nigeria',
-    posterImage: '/images/spices_heritage_banner_1794402217794.jpg',
-    accentImage: '/images/studio_turmeric_powder_1795091037441.jpg',
+    posterImage: '/assets/aistudio/K_L_fde72945.png',
+    accentImage: '/assets/aistudio/K_L__3__fab5fab7.png',
     summary:
       'Go behind the millstone to see how solar-cured Kaduna turmeric, ginger slices, and garlic cloves are cold-milled to retain 100% essential terpenes.',
     spiceIds: ['sku-turmeric-powder', 'sku-garlic-powder', 'sku-white-onion'],
@@ -186,7 +186,7 @@ export const CHEF_RECIPES: ShoppableRecipe[] = [
     prepTime: '45 min',
     servings: '6 servings',
     heatLevel: 'Warm & Smoky (2/5)',
-    image: '/images/hero_jollof_platter_1794402215839.jpg',
+    image: '/assets/aistudio/K_L__1__653b67cc.png',
     chefNote:
       'Blooming the Jollof Spice Mix directly in the initial tomato-pepper oil reduction releases lipid-soluble bay leaf and roasted bell pepper notes.',
     spices: [
@@ -215,7 +215,7 @@ export const CHEF_RECIPES: ShoppableRecipe[] = [
     prepTime: '25 min',
     servings: '4 servings',
     heatLevel: 'Fiery & Nutty (4/5)',
-    image: '/images/hero_suya_platter_1794402216427.jpg',
+    image: '/assets/aistudio/K_L__2__1823f337.png',
     chefNote:
       'Always dust half the Yaji Suya rub onto oiled meat before grilling, and press the fresh half onto hot sliced ribbons immediately off the fire.',
     spices: [
@@ -243,7 +243,7 @@ export const CHEF_RECIPES: ShoppableRecipe[] = [
     prepTime: '30 min',
     servings: '4 servings',
     heatLevel: 'Restorative Fire (4/5)',
-    image: '/images/hero_native_soup_1794402217362.jpg',
+    image: '/assets/aistudio/K_L__3__fab5fab7.png',
     chefNote:
       'Do not over-boil once fresh catfish goes in—the herbal Pepper Soup elixir blooms cleanly in a gentle aromatic shimmer.',
     spices: [

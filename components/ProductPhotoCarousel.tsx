@@ -40,13 +40,20 @@ export function ProductPhotoCarousel({
   const safeSlides: ProductImageSlide[] =
     images.length > 0
       ? images
-      : [{ url: '/images/heritage_banner.jpg', label: 'Craft Blend', backdrop: 'studio' }];
+      : [
+          {
+            url: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+            label: 'Craft Blend',
+            backdrop: 'studio',
+          },
+        ];
 
   const currentIdx = Math.min(activeSlide, safeSlides.length - 1);
   const currentSlide = safeSlides[currentIdx];
   const hasMultiple = safeSlides.length > 1;
   const isCutout = currentSlide.backdrop === 'cutout';
   const isPouch = currentSlide.backdrop === 'pouch';
+  const isBanner = currentSlide.backdrop === 'banner';
 
   const goToSlide = (nextIdx: number, dir?: number) => {
     const normalized = (nextIdx + safeSlides.length) % safeSlides.length;
@@ -77,7 +84,11 @@ export function ProductPhotoCarousel({
       {/* Main Interactive Studio Frame */}
       <div
         onClick={handleStageClick}
-        className={`relative ${aspectClass} w-full rounded-3xl overflow-hidden bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_68%,#E4D5BF_100%)] border border-[#E7DAC8] shadow-lg group select-none ${
+        className={`relative ${aspectClass} w-full rounded-3xl overflow-hidden ${
+          isBanner
+            ? 'bg-[#13301C]'
+            : 'bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_68%,#E4D5BF_100%)]'
+        } border border-[#E7DAC8] shadow-lg group select-none ${
           enableLightbox || onImageClick ? 'cursor-zoom-in' : ''
         }`}
       >
@@ -101,7 +112,7 @@ export function ProductPhotoCarousel({
               }
             }}
             className={`w-full h-full relative flex items-center justify-center ${
-              isCutout ? 'p-5 sm:p-8' : isPouch ? 'p-3 sm:p-4' : ''
+              isCutout ? 'p-5 sm:p-8' : isPouch ? 'p-3 sm:p-4' : isBanner ? 'p-2 sm:p-3' : ''
             }`}
           >
             <img
@@ -111,9 +122,11 @@ export function ProductPhotoCarousel({
               className={
                 isCutout
                   ? 'w-full h-full object-contain mix-blend-multiply drop-shadow-[0_14px_24px_rgba(53,22,14,0.14)] group-hover:scale-103 transition-transform duration-500'
+                  : isBanner
+                  ? 'w-full h-full object-contain rounded-xl group-hover:scale-102 transition-transform duration-500'
                   : isPouch
                   ? 'w-full h-full object-cover rounded-2xl shadow-md border border-[#E7DAC8]/60 group-hover:scale-103 transition-transform duration-500'
-                  : 'w-full h-full object-cover group-hover:scale-103 transition-transform duration-500'
+                  : `w-full h-full object-cover ${currentSlide.focusClass || 'object-center'} group-hover:scale-103 transition-transform duration-500`
               }
             />
           </motion.div>

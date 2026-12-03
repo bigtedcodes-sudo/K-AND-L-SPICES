@@ -132,7 +132,7 @@ export function CustomSpiceBox() {
       description: `Bespoke Curated Gift Box containing: ${spiceNames}.${
         giftMessage ? ` Gift Note: "${giftMessage}"` : ''
       }${recipientName ? ` Recipient: ${recipientName}` : ''}`,
-      dishImage: selectedSpices[0]?.dishImage || '/images/heritage_banner.jpg',
+      dishImage: selectedSpices[0]?.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png',
       tastingNotes: ['Artisanal Gift Box', 'Calligraphy Card', '100% Stone-Milled'],
       aromaProfile: 'Rich aromatic West African pantry bouquet',
       pairingDish: 'Versatile culinary gift assortment',
@@ -291,7 +291,7 @@ export function CustomSpiceBox() {
                           {/* Platter Image Thumbnail */}
                           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-[#E7DAC8] shadow-sm relative">
                             <img
-                              src={localizedSpice.dishImage || '/images/heritage_banner.jpg'}
+                              src={localizedSpice.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                               alt={localizedSpice.name}
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover"
@@ -406,7 +406,7 @@ export function CustomSpiceBox() {
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="w-11 h-11 rounded-full overflow-hidden border border-[#E7DAC8] shrink-0">
                           <img
-                            src={localized.dishImage || '/images/heritage_banner.jpg'}
+                            src={localized.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt={localized.name}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover"

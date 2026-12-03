@@ -50,7 +50,13 @@ function ProductMacroLightboxInner({
   const safeImages =
     images.length > 0
       ? images
-      : [{ url: '/images/heritage_banner.jpg', label: 'Studio View', backdrop: 'studio' as const }];
+      : [
+          {
+            url: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+            label: 'Studio View',
+            backdrop: 'studio' as const,
+          },
+        ];
 
   const [activeIndex, setActiveIndex] = useState(
     Math.min(initialIndex, safeImages.length - 1)

@@ -116,7 +116,7 @@ export function CartDrawer() {
                         {/* Thumbnail */}
                         <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#F4ECE0] border border-[#E7DAC8] shrink-0 relative">
                           <img
-                            src={localized.dishImage || '/images/heritage_banner.jpg'}
+                            src={localized.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt={localized.name}
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover"

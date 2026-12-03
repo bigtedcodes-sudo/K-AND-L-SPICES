@@ -188,7 +188,7 @@ function ReelPlayerInner({
           </button>
 
           {/* Left: Vertical 9:16 Timed Story Viewport */}
-          <div className="md:col-span-5 bg-[#1C0E0A] relative flex flex-col justify-between aspect-[9/13] md:aspect-auto md:min-h-[540px] overflow-hidden select-none">
+          <div className="md:col-span-5 bg-[#13301C] relative flex flex-col justify-between aspect-[9/13] md:aspect-auto md:min-h-[540px] overflow-hidden select-none">
             <AnimatePresence mode="wait">
               <motion.img
                 key={displayVisual}
@@ -198,13 +198,19 @@ function ReelPlayerInner({
                 initial={{ opacity: 0.75, scale: 1.02 }}
                 animate={{
                   opacity: 1,
-                  scale: isPlaying ? 1.1 : 1.04,
+                  scale: isPlaying ? 1.05 : 1,
                 }}
                 transition={{
                   opacity: { duration: 0.4 },
                   scale: { duration: 5.5, ease: 'linear' },
                 }}
-                className="absolute inset-0 w-full h-full object-cover"
+                className={`absolute inset-0 w-full h-full ${
+                  displayVisual.includes('K_L__') || displayVisual.includes('K_L_fde72945')
+                    ? 'object-contain px-2'
+                    : displayVisual.includes('Chef_Sprinkling')
+                    ? 'object-cover object-[50%_15%]'
+                    : 'object-cover object-center'
+                }`}
               />
             </AnimatePresence>
 

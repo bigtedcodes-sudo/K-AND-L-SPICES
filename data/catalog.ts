@@ -19,6 +19,11 @@ export interface ProductSKU {
   dishImage?: string;
   secondaryImage?: string;
   pouchImage?: string;
+  extraImage?: {
+    url: string;
+    label: string;
+    note?: string;
+  };
 }
 
 export const CATALOG: ProductSKU[] = [
@@ -42,7 +47,12 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Kano & Kaduna Agricultural Plains, Nigeria',
     isHero: true,
     dishImage: '/assets/aistudio/Suya_pepper_17c114ee.jpeg',
-    secondaryImage: '/images/hero_suya_platter_1794402216427.jpg',
+    secondaryImage: '/assets/aistudio/K_L__2__1823f337.png',
+    extraImage: {
+      url: '/images/suya_dish.jpg',
+      label: 'Grilled Suya Serving',
+      note: 'Charcoal-grilled beef skewers finished with freshly stone-milled Yaji Suya Pepper.',
+    },
   },
   {
     id: 'sku-pepper-soup',
@@ -64,7 +74,12 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Enugu & Imo Rainforest Forest Belt, Nigeria',
     isHero: true,
     dishImage: '/assets/aistudio/pepper_soup_spice_0474cc74.jpeg',
-    secondaryImage: '/images/hero_native_soup_1794402217362.jpg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
+    extraImage: {
+      url: '/images/native_soup_dish.jpg',
+      label: 'Simmered Broth Bowl',
+      note: 'Aromatic slow-simmered broth infused with stone-crushed Ehuru and Uziza seeds.',
+    },
   },
   {
     id: 'sku-yellow-habanero',
@@ -86,7 +101,12 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Nsukka Hills, Enugu State, Nigeria',
     isHero: true,
     dishImage: '/assets/aistudio/habanero_pepper_de25c925.jpeg',
-    secondaryImage: '/assets/aistudio/Habanero_pepper_2_c7b2a50e.jpeg',
+    secondaryImage: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+    extraImage: {
+      url: '/assets/aistudio/Habanero_pepper_2_c7b2a50e.jpeg',
+      label: 'Whole Nsukka Pods',
+      note: 'Fresh golden Nsukka yellow scotch bonnet pods sorted prior to low-temp solar drying.',
+    },
   },
   {
     id: 'sku-garlic-powder',
@@ -130,8 +150,13 @@ export const CATALOG: ProductSKU[] = [
     pairingDish: 'Party Jollof Rice, Seafood Paella, Roasted Chicken & Coconut Rice',
     origin: 'Kaduna Valley & Cross River, Nigeria',
     isHero: true,
-    dishImage: '/images/jollof_dish.jpg',
-    secondaryImage: '/images/hero_jollof_platter_1794402215839.jpg',
+    dishImage: '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png',
+    secondaryImage: '/assets/aistudio/K_L__1__653b67cc.png',
+    extraImage: {
+      url: '/images/jollof_dish.jpg',
+      label: 'Finished Jollof Dish',
+      note: 'Long-grain party Jollof steamed in toasted spice reduction.',
+    },
   },
   {
     id: 'sku-white-onion',
@@ -175,8 +200,13 @@ export const CATALOG: ProductSKU[] = [
     pairingDish: 'Rivers Native Soup, Ofe Nsala (White Soup), Banga, and Steamed Fish Broths',
     origin: 'Niger Delta Coastal Basin, Nigeria',
     isHero: false,
-    dishImage: '/images/native_soup_dish.jpg',
-    secondaryImage: '/images/hero_native_soup_1794402217362.jpg',
+    dishImage: '/assets/aistudio/K_L__3__fab5fab7.png',
+    secondaryImage: '/images/native_soup_dish.jpg',
+    extraImage: {
+      url: '/assets/aistudio/K_L_fde72945.png',
+      label: 'K&L Spice Family',
+      note: 'Stone-milled pantry essentials sealed fresh in 100g botanical jars.',
+    },
   },
   {
     id: 'sku-turmeric-powder',
@@ -221,6 +251,7 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Kano State, Nigeria',
     isHero: false,
     dishImage: '/images/studio_chilli_powder_1795090973495.jpg',
+    secondaryImage: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
   },
   {
     id: 'sku-ginger-slices',
@@ -242,7 +273,7 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Southern Kaduna Ginger Belt, Nigeria',
     isHero: false,
     dishImage: '/images/studio_ginger_slices_1795091047742.jpg',
-    secondaryImage: '/images/heritage_banner.jpg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
   },
   {
     id: 'sku-white-pepper',
@@ -264,7 +295,7 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Cross River Rainforest, Nigeria',
     isHero: false,
     dishImage: '/images/studio_white_pepper_1795091066928.jpg',
-    secondaryImage: '/images/heritage_banner.jpg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
   },
   {
     id: 'sku-black-pepper',
@@ -286,7 +317,7 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Cross River Forest Reserves, Nigeria',
     isHero: false,
     dishImage: '/images/studio_black_pepper_1795091066765.jpg',
-    secondaryImage: '/images/heritage_banner.jpg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
   },
   {
     id: 'sku-turmeric-roots',
@@ -308,18 +339,27 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Kaduna & Nassarawa, Nigeria',
     isHero: false,
     dishImage: '/images/studio_turmeric_roots_1795090935336.jpg',
-    secondaryImage: '/images/spices_heritage_banner_1794402217794.jpg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
   },
 ];
 
 export interface ProductImageSlide {
   url: string;
   label: string;
-  backdrop?: 'studio' | 'cutout' | 'pouch' | 'dish';
+  backdrop?: 'studio' | 'cutout' | 'pouch' | 'dish' | 'banner';
+  focusClass?: string;
   note?: string;
 }
 
-function classifyBackdrop(url: string): 'studio' | 'cutout' | 'pouch' | 'dish' {
+function classifyBackdrop(url: string): 'studio' | 'cutout' | 'pouch' | 'dish' | 'banner' {
+  if (
+    url.includes('K_L__1__653b67cc') ||
+    url.includes('K_L__2__1823f337') ||
+    url.includes('K_L__3__fab5fab7') ||
+    url.includes('K_L_fde72945')
+  ) {
+    return 'banner';
+  }
   if (
     url.includes('pepper_soup_spice_0474cc74') ||
     url.includes('habanero_pepper_de25c925') ||
@@ -330,14 +370,32 @@ function classifyBackdrop(url: string): 'studio' | 'cutout' | 'pouch' | 'dish' {
   if (url.includes('pouch')) {
     return 'pouch';
   }
-  if (url.includes('hero_') || url.includes('_dish')) {
+  if (
+    url.includes('hero_') ||
+    url.includes('_dish') ||
+    url.includes('Chef_Sprinkling') ||
+    url.includes('K_L_Jollof_Rice_Spice_Mix')
+  ) {
     return 'dish';
   }
   return 'studio';
 }
 
+function resolveFocusClass(url: string): string {
+  if (url.includes('Chef_Sprinkling_Habanero_into_Stew')) {
+    return 'object-[50%_15%]';
+  }
+  if (url.includes('K_L__3__fab5fab7')) {
+    return 'object-[36%_25%]';
+  }
+  if (url.includes('K_L_Jollof_Rice_Spice_Mix')) {
+    return 'object-[56%_40%]';
+  }
+  return 'object-center';
+}
+
 export function getProductImages(product: ProductSKU): ProductImageSlide[] {
-  const primaryUrl = product.dishImage || '/images/heritage_banner.jpg';
+  const primaryUrl = product.dishImage || '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png';
   const primaryBackdrop = classifyBackdrop(primaryUrl);
 
   const candidates: ProductImageSlide[] = [
@@ -348,12 +406,15 @@ export function getProductImages(product: ProductSKU): ProductImageSlide[] {
           ? 'Harvest Commodity'
           : primaryBackdrop === 'pouch'
           ? '100g Pouch & Batch Label'
-          : 'Open Bowl Studio',
+          : primaryBackdrop === 'banner'
+          ? 'K&L Spice Showcase'
+          : 'K&L Studio Jar',
       backdrop: primaryBackdrop,
+      focusClass: resolveFocusClass(primaryUrl),
       note:
         primaryBackdrop === 'pouch'
           ? 'Zoom up to 3.5x to inspect sealed pouch stitching, batch number (BN), and production/expiry dates.'
-          : 'Inspect grain uniformity, stone-milled texture, and natural spice oils in studio macro mode.',
+          : 'Inspect grain uniformity, stone-milled texture, and official K&L packaging in studio macro mode.',
     },
   ];
 
@@ -362,6 +423,10 @@ export function getProductImages(product: ProductSKU): ProductImageSlide[] {
     const label =
       secBackdrop === 'pouch'
         ? '100g Sealed Pouch'
+        : secBackdrop === 'banner'
+        ? 'K&L Kitchen Showcase'
+        : product.secondaryImage.includes('Chef_Sprinkling')
+        ? 'Chef in Action'
         : product.secondaryImage.includes('Habanero_pepper_2')
         ? 'Whole Peppers'
         : product.secondaryImage.includes('studio_turmeric_roots')
@@ -374,10 +439,26 @@ export function getProductImages(product: ProductSKU): ProductImageSlide[] {
       url: product.secondaryImage,
       label,
       backdrop: secBackdrop,
+      focusClass: resolveFocusClass(product.secondaryImage),
       note:
-        secBackdrop === 'dish'
+        secBackdrop === 'banner'
+          ? 'Official K&L West African culinary presentation and serving showcase.'
+          : secBackdrop === 'dish'
           ? 'Finished culinary pairing plated with small-batch K&L stone-milled spice blends.'
           : 'Raw botanical origin view showing natural color intensity prior to milling.',
+    });
+  }
+
+  if (product.extraImage) {
+    const extraBackdrop = classifyBackdrop(product.extraImage.url);
+    candidates.push({
+      url: product.extraImage.url,
+      label: product.extraImage.label,
+      backdrop: extraBackdrop,
+      focusClass: resolveFocusClass(product.extraImage.url),
+      note:
+        product.extraImage.note ||
+        'Small-batch K&L Spices culinary & origin inspection view.',
     });
   }
 
@@ -386,6 +467,7 @@ export function getProductImages(product: ProductSKU): ProductImageSlide[] {
       url: product.pouchImage,
       label: '100g Batch Pouch',
       backdrop: 'pouch',
+      focusClass: resolveFocusClass(product.pouchImage),
       note: 'Zoom in to verify heat-sealed barrier pouch, batch traceability code (BN), PD, and best-before stamps.',
     });
   }
