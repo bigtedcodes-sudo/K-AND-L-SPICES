@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Trash2, Plus, Minus, ShoppingBag, Send, ShieldCheck } from 'lucide-react';
 import { useCart } from '@/lib/cartStore';
@@ -115,11 +116,14 @@ export function CartDrawer() {
                       >
                         {/* Thumbnail */}
                         <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#F4ECE0] border border-[#E7DAC8] shrink-0 relative">
-                          <img
+                          <Image
                             src={localized.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt={localized.name}
+                            fill
+                            sizes="56px"
+                            quality={75}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
+                            className="object-cover"
                           />
                         </div>
 

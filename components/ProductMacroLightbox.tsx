@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -364,17 +365,22 @@ function ProductMacroLightboxInner({
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 260, damping: 28 }
               }
-              className="w-full h-full flex items-center justify-center p-4 sm:p-8"
+              className="w-full h-full relative flex items-center justify-center p-4 sm:p-8"
             >
-              <img
-                src={activeSlide.url}
-                alt={`${productName} — ${activeSlide.label}`}
-                referrerPolicy="no-referrer"
-                draggable={false}
-                className={`max-w-full max-h-full object-contain rounded-2xl ${
-                  isCutout && backdropTone === 'parchment' ? 'mix-blend-multiply' : 'shadow-md'
-                }`}
-              />
+              <div className="relative w-full h-full">
+                <Image
+                  src={activeSlide.url}
+                  alt={`${productName} — ${activeSlide.label}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 900px"
+                  quality={90}
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  className={`object-contain rounded-2xl ${
+                    isCutout && backdropTone === 'parchment' ? 'mix-blend-multiply' : ''
+                  }`}
+                />
+              </div>
             </motion.div>
 
             {/* Hover Precision Loupe Magnifier at 1x */}
@@ -432,12 +438,15 @@ function ProductMacroLightboxInner({
                         : 'bg-[#FAF4E8]/8 border-[#FAF4E8]/15 text-[#FAF4E8]/75 hover:bg-[#FAF4E8]/15 hover:text-white'
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-xl overflow-hidden bg-[#EFE5D4] shrink-0 border border-white/20">
-                      <img
+                    <div className="w-9 h-9 rounded-xl overflow-hidden bg-[#EFE5D4] shrink-0 border border-white/20 relative">
+                      <Image
                         src={slide.url}
                         alt={slide.label}
+                        fill
+                        sizes="40px"
+                        quality={70}
                         referrerPolicy="no-referrer"
-                        className={`w-full h-full object-cover ${
+                        className={`object-cover ${
                           slide.backdrop === 'cutout' ? 'mix-blend-multiply' : ''
                         }`}
                       />

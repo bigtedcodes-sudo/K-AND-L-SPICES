@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Flame,
   ShoppingBag,
@@ -33,13 +34,11 @@ interface ProductCardProps {
 
 function ProductCard({
   product,
-  index,
   onSelectProduct,
   onAddToCart,
   onDirectWhatsApp,
   isRecentlyAdded,
 }: ProductCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
   const [slideIdx, setSlideIdx] = useState(0);
   const { t, language } = useLanguage();
   const { formatPrice, isHydrated } = useCurrency();
@@ -55,37 +54,6 @@ function ProductCard({
     setSlideIdx((prev) => (prev + delta + slides.length) % slides.length);
   };
 
-  // Track card's vertical passage through viewport
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'end start'],
-  });
-
-  // Calculate rhythmic parallax based on grid column position (0, 1, 2)
-  const colIndex = index % 3;
-  const parallaxDirection = colIndex === 1 ? -1 : 1;
-  const parallaxAmount = 14;
-
-  // Kinetic scroll-driven transforms
-  const rawY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [parallaxAmount * parallaxDirection, -parallaxAmount * parallaxDirection]
-  );
-  const rawRotate = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [-10 * parallaxDirection, 10 * parallaxDirection]
-  );
-  const rawImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.97, 1.04, 0.97]);
-  const rawImageY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
-
-  // Spring physics smoothing for luxurious inertial fluidity
-  const smoothY = useSpring(rawY, { stiffness: 120, damping: 24 });
-  const smoothRotate = useSpring(rawRotate, { stiffness: 100, damping: 22 });
-  const smoothScale = useSpring(rawImageScale, { stiffness: 120, damping: 24 });
-  const smoothImageY = useSpring(rawImageY, { stiffness: 120, damping: 24 });
-
   const displayPrice =
     isB2B || localized.price === null
       ? localized.priceDisplay
@@ -95,22 +63,17 @@ function ProductCard({
 
   return (
     <motion.div
-      ref={cardRef}
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.3 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.25 }}
       onClick={() => onSelectProduct && onSelectProduct(localized)}
       className="group relative bg-white rounded-3xl p-5 sm:p-6 pt-21 border border-white/25 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.32)] hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.45)] hover:border-[#A8D5B5] transition-all duration-300 flex flex-col justify-between cursor-pointer"
     >
-      {/* Floating Parallax Platter with Per-Product Photo Carousel */}
-      <motion.div
-        style={{
-          y: smoothY,
-          rotate: smoothRotate,
-        }}
-        className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full p-1.5 bg-[#FAF4E8] border-2 border-[#E7DAC8] shadow-[0_20px_40px_-10px_rgba(53,22,14,0.32)] group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-300 z-10 will-change-transform"
+      {/* Floating Platter with Per-Product Photo Carousel */}
+      <div
+        className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full p-1.5 bg-[#FAF4E8] border-2 border-[#E7DAC8] shadow-[0_20px_40px_-10px_rgba(53,22,14,0.32)] group-hover:-translate-y-2 group-hover:scale-105 transition-transform duration-300 z-10"
       >
         <div
           className={`w-full h-full rounded-full overflow-hidden relative shadow-inner ${
@@ -119,40 +82,35 @@ function ProductCard({
               : 'bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_72%,#E4D5BF_100%)]'
           }`}
         >
-          <motion.div
-            style={{
-              scale: smoothScale,
-              y: smoothImageY,
-            }}
-            className={`w-full h-full relative will-change-transform flex items-center justify-center ${
-              activeSlide.backdrop === 'cutout'
-                ? 'p-2.5'
-                : activeSlide.backdrop === 'banner'
-                ? 'p-1'
-                : ''
-            }`}
-          >
+          <div className="w-full h-full relative flex items-center justify-center">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeSlide.url}
-                src={activeSlide.url}
-                alt={`${localized.name} — ${activeSlide.label}`}
-                referrerPolicy="no-referrer"
                 initial={{ opacity: 0.4, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.22 }}
-                className={
-                  activeSlide.backdrop === 'cutout'
-                    ? 'w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500'
-                    : activeSlide.backdrop === 'banner'
-                    ? 'w-full h-full object-contain group-hover:scale-105 transition-transform duration-500'
-                    : `w-full h-full object-cover ${activeSlide.focusClass || 'object-center'} group-hover:scale-110 transition-transform duration-500`
-                }
-              />
+                transition={{ duration: 0.2 }}
+                className="w-full h-full relative"
+              >
+                <Image
+                  src={activeSlide.url}
+                  alt={`${localized.name} — ${activeSlide.label}`}
+                  fill
+                  sizes="128px"
+                  quality={78}
+                  referrerPolicy="no-referrer"
+                  className={
+                    activeSlide.backdrop === 'cutout'
+                      ? 'object-contain mix-blend-multiply p-2.5 group-hover:scale-110 transition-transform duration-500'
+                      : activeSlide.backdrop === 'banner'
+                      ? 'object-contain p-1 group-hover:scale-105 transition-transform duration-500'
+                      : `object-cover ${activeSlide.focusClass || 'object-center'} group-hover:scale-110 transition-transform duration-500`
+                  }
+                />
+              </motion.div>
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-white/10 pointer-events-none" />
-          </motion.div>
+          </div>
         </div>
 
         {/* Per-Product Angle Arrows */}
@@ -199,7 +157,7 @@ function ProductCard({
             </div>
           </>
         )}
-      </motion.div>
+      </div>
 
       {/* Card Content Top — Light, Airy & Scannable */}
       <div>

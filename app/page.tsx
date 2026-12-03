@@ -1,18 +1,38 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { Navbar } from '@/components/Navbar';
 import { LuxuryHero } from '@/components/LuxuryHero';
 import { FarmToKitchenStrip } from '@/components/FarmToKitchenStrip';
 import { AnimatedCatalog } from '@/components/AnimatedCatalog';
-import { CustomSpiceBox } from '@/components/CustomSpiceBox';
-import { BrandHeritage } from '@/components/BrandHeritage';
-import { AboutSection } from '@/components/AboutSection';
 import { Footer } from '@/components/Footer';
-import { CartDrawer } from '@/components/CartDrawer';
-import { WhatsAppSimulator } from '@/components/WhatsAppSimulator';
-import { ProductDetailModal } from '@/components/ProductDetailModal';
 import { ProductSKU } from '@/data/catalog';
+
+const CustomSpiceBox = dynamic(
+  () => import('@/components/CustomSpiceBox').then((m) => m.CustomSpiceBox),
+  { ssr: true }
+);
+const BrandHeritage = dynamic(
+  () => import('@/components/BrandHeritage').then((m) => m.BrandHeritage),
+  { ssr: true }
+);
+const AboutSection = dynamic(
+  () => import('@/components/AboutSection').then((m) => m.AboutSection),
+  { ssr: true }
+);
+const CartDrawer = dynamic(
+  () => import('@/components/CartDrawer').then((m) => m.CartDrawer),
+  { ssr: false }
+);
+const WhatsAppSimulator = dynamic(
+  () => import('@/components/WhatsAppSimulator').then((m) => m.WhatsAppSimulator),
+  { ssr: false }
+);
+const ProductDetailModal = dynamic(
+  () => import('@/components/ProductDetailModal').then((m) => m.ProductDetailModal),
+  { ssr: false }
+);
 
 export default function HomePage() {
   const [selectedProduct, setSelectedProduct] = useState<ProductSKU | null>(null);

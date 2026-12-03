@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'motion/react';
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { motion } from 'motion/react';
 import { Send, SunMedium, Sparkles, ShieldCheck, Waves, Layers } from 'lucide-react';
 import { useCart } from '@/lib/cartStore';
 import { useLanguage } from '@/lib/i18n';
@@ -11,20 +12,6 @@ export function BrandHeritage() {
   const { openSimulator } = useCart();
   const { t, language } = useLanguage();
   const [selectedCommodity, setSelectedCommodity] = useState('Dried Ginger Slices');
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
-
-  // Subtle scroll parallax for the stone-milling imagery
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const rawImageY = useTransform(scrollYProgress, [0, 1], [-20, 20]);
-  const rawImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.0, 1.06]);
-  const smoothImageY = useSpring(rawImageY, { stiffness: 90, damping: 20 });
-  const smoothImageScale = useSpring(rawImageScale, { stiffness: 90, damping: 20 });
 
   const handleB2BSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,7 +46,6 @@ export function BrandHeritage() {
 
   return (
     <section
-      ref={sectionRef}
       id="heritage"
       className="py-20 md:py-28 bg-transparent border-t border-white/12 relative overflow-hidden"
     >
@@ -132,34 +118,30 @@ export function BrandHeritage() {
           </motion.div>
 
           {/* Right Column: Cascading Stone-Milling Process Imagery Reveal */}
-          <div ref={visualRef} className="lg:col-span-7 flex flex-col gap-5">
-            {/* Main Stone-Milling Process Card (Cascades from right) */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            {/* Main Stone-Milling Process Card */}
             <motion.div
-              initial={{ opacity: 0, x: 65, scale: 0.95 }}
+              initial={{ opacity: 0, x: 40, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 type: 'spring',
-                stiffness: 90,
+                stiffness: 110,
                 damping: 22,
-                mass: 0.9,
               }}
               className="relative w-full aspect-[5/4] sm:aspect-auto sm:h-[380px] lg:h-[420px] rounded-3xl overflow-hidden border-2 border-[#E7DAC8] shadow-[0_20px_50px_-15px_rgba(53,22,14,0.18)] bg-[#14321D] group"
             >
-              <motion.div
-                style={{
-                  y: smoothImageY,
-                  scale: smoothImageScale,
-                }}
-                className="w-full h-full relative will-change-transform"
-              >
-                <img
+              <div className="w-full h-full relative">
+                <Image
                   src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
                   alt="K&L Chef seasoning stew with Dried Yellow Habanero Pepper"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  quality={82}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-[50%_15%] transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-[50%_15%] transition-transform duration-700 group-hover:scale-105"
                 />
-              </motion.div>
+              </div>
 
               {/* Ceramic glaze lighting and depth gradients */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
@@ -272,12 +254,15 @@ export function BrandHeritage() {
           </div>
 
           {/* Official Full-Range K&L Botanical Collection Visual */}
-          <div className="max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-[#14321D]">
-            <img
+          <div className="max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-[#14321D] relative aspect-[2/1]">
+            <Image
               src="/assets/aistudio/K_L_fde72945.png"
               alt="K&L Spices Full Pantry Range — Pepper Soup, Yaji Suya, Nigerian Native Soup & Dried Yellow Habanero"
+              fill
+              sizes="(max-width: 1024px) 100vw, 896px"
+              quality={82}
               referrerPolicy="no-referrer"
-              className="w-full aspect-[2/1] object-cover"
+              className="object-cover"
             />
           </div>
 

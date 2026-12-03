@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'motion/react';
 import { Flame, ShoppingBag, Send, ChevronLeft, ChevronRight, Sparkles, Check, Sprout, ZoomIn } from 'lucide-react';
 import { CATALOG, getProductImages } from '@/data/catalog';
@@ -9,7 +11,11 @@ import { useCart } from '@/lib/cartStore';
 import { useLanguage } from '@/lib/i18n';
 import { useCurrency } from '@/lib/currencyStore';
 import { buildSingleItemOrderUrl } from '@/lib/whatsapp';
-import { ProductMacroLightbox } from '@/components/ProductMacroLightbox';
+
+const ProductMacroLightbox = dynamic(
+  () => import('@/components/ProductMacroLightbox').then((m) => m.ProductMacroLightbox),
+  { ssr: false }
+);
 
 // Filter hero spices (Signature Blends)
 const HERO_SPICES = CATALOG.filter((s) => s.isHero);
@@ -156,20 +162,24 @@ export function LuxuryHero() {
                           : ''
                       }`}
                     >
-                      <img
+                      <Image
                         src={
                           activeSlide?.url ||
                           currentSpice.dishImage ||
                           '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'
                         }
                         alt={currentSpice.name}
+                        fill
+                        priority
+                        sizes="(max-width: 640px) 260px, 365px"
+                        quality={85}
                         referrerPolicy="no-referrer"
                         className={
                           activeSlide?.backdrop === 'cutout'
-                            ? 'w-full h-full object-contain mix-blend-multiply drop-shadow-[0_12px_20px_rgba(53,22,14,0.16)]'
+                            ? 'object-contain mix-blend-multiply p-5 sm:p-8 drop-shadow-[0_12px_20px_rgba(53,22,14,0.16)]'
                             : activeSlide?.backdrop === 'banner'
-                            ? 'w-full h-full object-contain'
-                            : `w-full h-full object-cover rounded-full ${activeSlide?.focusClass || 'object-center'}`
+                            ? 'object-contain p-2 sm:p-3'
+                            : `object-cover rounded-full ${activeSlide?.focusClass || 'object-center'}`
                         }
                       />
                       {/* Gentle ceramic glaze sheen overlay */}
@@ -211,11 +221,15 @@ export function LuxuryHero() {
                             : 'bg-[#FAF4E8]/10 text-[#FAF4E8]/85 hover:bg-[#FAF4E8]/20 hover:text-white'
                         }`}
                       >
-                        <span className="w-4 h-4 rounded-full overflow-hidden shrink-0 border border-white/50 block bg-[#EFE5D4]">
-                          <img
+                        <span className="w-4 h-4 rounded-full overflow-hidden shrink-0 border border-white/50 block bg-[#EFE5D4] relative">
+                          <Image
                             src={spice.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt=""
-                            className={`w-full h-full object-cover ${
+                            fill
+                            sizes="24px"
+                            quality={65}
+                            referrerPolicy="no-referrer"
+                            className={`object-cover ${
                               getProductImages(spice)[0]?.focusClass || 'object-center'
                             } ${
                               getProductImages(spice)[0]?.backdrop === 'cutout'

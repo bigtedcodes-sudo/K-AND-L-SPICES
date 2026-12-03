@@ -1,10 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { ProductImageSlide } from '@/data/catalog';
-import { ProductMacroLightbox } from '@/components/ProductMacroLightbox';
+
+const ProductMacroLightbox = dynamic(
+  () => import('@/components/ProductMacroLightbox').then((m) => m.ProductMacroLightbox),
+  { ssr: false }
+);
 
 interface ProductPhotoCarouselProps {
   images: ProductImageSlide[];
@@ -115,18 +121,22 @@ export function ProductPhotoCarousel({
               isCutout ? 'p-5 sm:p-8' : isPouch ? 'p-3 sm:p-4' : isBanner ? 'p-2 sm:p-3' : ''
             }`}
           >
-            <img
+            <Image
               src={currentSlide.url}
               alt={`${alt} — ${currentSlide.label}`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 680px"
+              quality={85}
               referrerPolicy="no-referrer"
               className={
                 isCutout
-                  ? 'w-full h-full object-contain mix-blend-multiply drop-shadow-[0_14px_24px_rgba(53,22,14,0.14)] group-hover:scale-103 transition-transform duration-500'
+                  ? 'object-contain mix-blend-multiply p-5 sm:p-8 drop-shadow-[0_14px_24px_rgba(53,22,14,0.14)] group-hover:scale-103 transition-transform duration-500'
                   : isBanner
-                  ? 'w-full h-full object-contain rounded-xl group-hover:scale-102 transition-transform duration-500'
+                  ? 'object-contain p-2 sm:p-3 rounded-xl group-hover:scale-102 transition-transform duration-500'
                   : isPouch
-                  ? 'w-full h-full object-cover rounded-2xl shadow-md border border-[#E7DAC8]/60 group-hover:scale-103 transition-transform duration-500'
-                  : `w-full h-full object-cover ${currentSlide.focusClass || 'object-center'} group-hover:scale-103 transition-transform duration-500`
+                  ? 'object-cover p-3 sm:p-4 rounded-2xl shadow-md border border-[#E7DAC8]/60 group-hover:scale-103 transition-transform duration-500'
+                  : `object-cover ${currentSlide.focusClass || 'object-center'} group-hover:scale-103 transition-transform duration-500`
               }
             />
           </motion.div>
@@ -243,12 +253,15 @@ export function ProductPhotoCarousel({
                   : 'border-[#E7DAC8] bg-[#F4ECE0] text-[#35160E]/75 hover:bg-[#EBF2EC]/45 hover:border-[#2C5E3B]/40 hover:text-[#2C5E3B]'
               }`}
             >
-              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-white/60 bg-[#EFE5D4]">
-                <img
+              <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-white/60 bg-[#EFE5D4] relative">
+                <Image
                   src={slide.url}
                   alt={slide.label}
+                  fill
+                  sizes="48px"
+                  quality={70}
                   referrerPolicy="no-referrer"
-                  className={`w-full h-full object-cover ${
+                  className={`object-cover ${
                     slide.backdrop === 'cutout' ? 'mix-blend-multiply' : ''
                   }`}
                 />

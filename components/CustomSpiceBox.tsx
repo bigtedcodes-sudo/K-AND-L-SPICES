@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import Image from 'next/image';
+import { motion } from 'motion/react';
 import {
   Gift,
   Plus,
@@ -290,11 +291,14 @@ export function CustomSpiceBox() {
 
                           {/* Platter Image Thumbnail */}
                           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-[#E7DAC8] shadow-sm relative">
-                            <img
+                            <Image
                               src={localizedSpice.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                               alt={localizedSpice.name}
+                              fill
+                              sizes="64px"
+                              quality={75}
                               referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover"
+                              className="object-cover"
                             />
                           </div>
 
@@ -404,12 +408,15 @@ export function CustomSpiceBox() {
                       className="p-3 rounded-2xl bg-[#F4ECE0]/80 border border-[#E7DAC8] flex items-center justify-between gap-3 hover:bg-[#EBF2EC]/45 hover:border-[#2C5E3B]/40 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-11 h-11 rounded-full overflow-hidden border border-[#E7DAC8] shrink-0">
-                          <img
+                        <div className="w-11 h-11 rounded-full overflow-hidden border border-[#E7DAC8] shrink-0 relative">
+                          <Image
                             src={localized.dishImage || '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'}
                             alt={localized.name}
+                            fill
+                            sizes="48px"
+                            quality={75}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
+                            className="object-cover"
                           />
                         </div>
 

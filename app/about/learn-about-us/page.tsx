@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { MapPin, Sparkles, Compass, CheckCircle2 } from 'lucide-react';
 import { AboutSubpageShell } from '@/components/AboutSubpageShell';
@@ -44,11 +45,15 @@ export default function LearnAboutUsPage() {
             className="lg:col-span-5 space-y-4"
           >
             <div className="rounded-3xl overflow-hidden border border-white/25 shadow-lg bg-[#14321D] relative aspect-[5/4]">
-              <img
+              <Image
                 src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
                 alt="K&L Chef seasoning stew with Dried Yellow Habanero Pepper"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                quality={82}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-[50%_15%]"
+                className="object-cover object-[50%_15%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#FAF4E8]">
@@ -62,12 +67,15 @@ export default function LearnAboutUsPage() {
         </div>
 
         {/* Full Pantry Lineup Showcase Banner */}
-        <div className="rounded-3xl overflow-hidden border border-white/20 shadow-xl bg-[#14321D]">
-          <img
+        <div className="rounded-3xl overflow-hidden border border-white/20 shadow-xl bg-[#14321D] relative aspect-[2/1]">
+          <Image
             src="/assets/aistudio/K_L_fde72945.png"
             alt="K&L Spices Signature Jars & Ground Pantry Collection"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            quality={82}
             referrerPolicy="no-referrer"
-            className="w-full aspect-[2/1] object-cover"
+            className="object-cover"
           />
         </div>
 

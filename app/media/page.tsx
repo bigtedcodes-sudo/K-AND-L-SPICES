@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
@@ -19,10 +21,20 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
-import { CartDrawer } from '@/components/CartDrawer';
-import { WhatsAppSimulator } from '@/components/WhatsAppSimulator';
 import { Footer } from '@/components/Footer';
-import { ReelPlayerModal } from '@/components/ReelPlayerModal';
+
+const CartDrawer = dynamic(
+  () => import('@/components/CartDrawer').then((m) => m.CartDrawer),
+  { ssr: false }
+);
+const WhatsAppSimulator = dynamic(
+  () => import('@/components/WhatsAppSimulator').then((m) => m.WhatsAppSimulator),
+  { ssr: false }
+);
+const ReelPlayerModal = dynamic(
+  () => import('@/components/ReelPlayerModal').then((m) => m.ReelPlayerModal),
+  { ssr: false }
+);
 import {
   CULINARY_REELS,
   CHEF_RECIPES,
@@ -197,26 +209,37 @@ export default function MediaAndKitchenPage() {
                     {reel.posterImage.includes('K_L__') ||
                     reel.posterImage.includes('K_L_fde72945') ? (
                       <>
-                        <img
+                        <Image
                           src={reel.posterImage}
                           alt=""
                           aria-hidden="true"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          quality={30}
                           referrerPolicy="no-referrer"
-                          className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-55"
+                          className="object-cover scale-125 blur-2xl opacity-55"
                         />
-                        <img
+                        <Image
                           src={reel.posterImage}
                           alt={reel.title}
+                          fill
+                          priority={idx < 2}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          quality={80}
                           referrerPolicy="no-referrer"
-                          className="absolute inset-0 w-full h-full object-contain px-2 group-hover:scale-105 transition-transform duration-700"
+                          className="object-contain px-2 group-hover:scale-105 transition-transform duration-700"
                         />
                       </>
                     ) : (
-                      <img
+                      <Image
                         src={reel.posterImage}
                         alt={reel.title}
+                        fill
+                        priority={idx < 2}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        quality={80}
                         referrerPolicy="no-referrer"
-                        className={`absolute inset-0 w-full h-full object-cover ${
+                        className={`object-cover ${
                           reel.posterImage.includes('Chef_Sprinkling')
                             ? 'object-[50%_15%]'
                             : 'object-center'
@@ -261,14 +284,17 @@ export default function MediaAndKitchenPage() {
                             return (
                               <span
                                 key={s.id}
-                                className="w-7 h-7 rounded-full overflow-hidden border-2 border-[#FAF4E8] bg-[#EFE5D4] block"
+                                className="w-7 h-7 rounded-full overflow-hidden border-2 border-[#FAF4E8] bg-[#EFE5D4] block relative"
                                 title={s.name}
                               >
-                                <img
+                                <Image
                                   src={slide.url}
                                   alt={s.name}
+                                  fill
+                                  sizes="28px"
+                                  quality={65}
                                   referrerPolicy="no-referrer"
-                                  className={`w-full h-full object-cover ${
+                                  className={`object-cover ${
                                     slide.backdrop === 'cutout' ? 'mix-blend-multiply' : ''
                                   }`}
                                 />
@@ -295,12 +321,15 @@ export default function MediaAndKitchenPage() {
           className="relative py-16 sm:py-24 bg-[#173A22] border-y border-white/12 overflow-hidden"
         >
           {/* Atmospheric Kitchen Culinary Background */}
-          <img
+          <Image
             src="/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png"
             alt=""
             aria-hidden="true"
+            fill
+            sizes="100vw"
+            quality={55}
             referrerPolicy="no-referrer"
-            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[50%_20%] opacity-22"
+            className="pointer-events-none select-none object-cover object-[50%_20%] opacity-22"
           />
           <div
             aria-hidden="true"
@@ -361,11 +390,14 @@ export default function MediaAndKitchenPage() {
                     <div>
                       {/* Top Uncropped Showcase Banner */}
                       <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#173A22]">
-                        <img
+                        <Image
                           src={recipe.image}
                           alt={recipe.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          quality={82}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
+                          className="object-cover"
                         />
                       </div>
 
@@ -439,12 +471,15 @@ export default function MediaAndKitchenPage() {
                                     href={`/products/${spice.slug}`}
                                     className="flex items-center gap-3 min-w-0 group flex-1"
                                   >
-                                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#EFE5D4] border border-[#E7DAC8] shrink-0">
-                                      <img
+                                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#EFE5D4] border border-[#E7DAC8] shrink-0 relative">
+                                      <Image
                                         src={slide.url}
                                         alt={spice.name}
+                                        fill
+                                        sizes="48px"
+                                        quality={75}
                                         referrerPolicy="no-referrer"
-                                        className={`w-full h-full object-cover ${
+                                        className={`object-cover ${
                                           slide.backdrop === 'cutout' ? 'mix-blend-multiply' : ''
                                         }`}
                                       />
@@ -616,11 +651,14 @@ export default function MediaAndKitchenPage() {
                   >
                     <div>
                       <div className="relative aspect-4/3 overflow-hidden bg-[#EFE5D4]">
-                        <img
+                        <Image
                           src={clip.image}
                           alt={clip.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          quality={80}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
+                          className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-semibold text-[#FAF4E8]">

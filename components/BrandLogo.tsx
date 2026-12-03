@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'hero';
@@ -28,9 +29,14 @@ export function BrandLogo({
           : 'ring-1 ring-[#2C5E3B]/50 border border-[#E7DAC8] shadow-xs'
       } ${SIZE_CLASSES[size]} ${className}`}
     >
-      <img
+      <Image
         src="/images/kl_logo_botanical.png"
         alt="K&L Spices"
+        width={80}
+        height={80}
+        sizes="64px"
+        priority
+        referrerPolicy="no-referrer"
         className="w-full h-full object-contain scale-105"
       />
     </span>

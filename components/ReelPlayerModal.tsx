@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -190,11 +191,8 @@ function ReelPlayerInner({
           {/* Left: Vertical 9:16 Timed Story Viewport */}
           <div className="md:col-span-5 bg-[#13301C] relative flex flex-col justify-between aspect-[9/13] md:aspect-auto md:min-h-[540px] overflow-hidden select-none">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={displayVisual}
-                src={displayVisual}
-                alt={reel.title}
-                referrerPolicy="no-referrer"
                 initial={{ opacity: 0.75, scale: 1.02 }}
                 animate={{
                   opacity: 1,
@@ -204,14 +202,24 @@ function ReelPlayerInner({
                   opacity: { duration: 0.4 },
                   scale: { duration: 5.5, ease: 'linear' },
                 }}
-                className={`absolute inset-0 w-full h-full ${
-                  displayVisual.includes('K_L__') || displayVisual.includes('K_L_fde72945')
-                    ? 'object-contain px-2'
-                    : displayVisual.includes('Chef_Sprinkling')
-                    ? 'object-cover object-[50%_15%]'
-                    : 'object-cover object-center'
-                }`}
-              />
+                className="absolute inset-0 w-full h-full"
+              >
+                <Image
+                  src={displayVisual}
+                  alt={reel.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  quality={82}
+                  referrerPolicy="no-referrer"
+                  className={
+                    displayVisual.includes('K_L__') || displayVisual.includes('K_L_fde72945')
+                      ? 'object-contain px-2'
+                      : displayVisual.includes('Chef_Sprinkling')
+                      ? 'object-cover object-[50%_15%]'
+                      : 'object-cover object-center'
+                  }
+                />
+              </motion.div>
             </AnimatePresence>
 
             {/* Measured dark contrast scrims */}
@@ -365,12 +373,15 @@ function ReelPlayerInner({
                           onClick={onClose}
                           className="flex items-center gap-3 min-w-0 group flex-1"
                         >
-                          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#EFE5D4] border border-[#E7DAC8] shrink-0">
-                            <img
+                          <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#EFE5D4] border border-[#E7DAC8] shrink-0 relative">
+                            <Image
                               src={slide.url}
                               alt={spice.name}
+                              fill
+                              sizes="48px"
+                              quality={75}
                               referrerPolicy="no-referrer"
-                              className={`w-full h-full object-cover ${
+                              className={`object-cover ${
                                 slide.backdrop === 'cutout' ? 'mix-blend-multiply' : ''
                               }`}
                             />
