@@ -20,10 +20,22 @@ const ProductMacroLightbox = dynamic(
 // Filter hero spices (Signature Blends)
 const HERO_SPICES = CATALOG.filter((s) => s.isHero);
 
+function getDefaultViewMode(spice: (typeof HERO_SPICES)[number]): 'primary' | 'secondary' {
+  const slides = getProductImages(spice);
+  if (
+    slides.length > 1 &&
+    (slides[1].backdrop === 'banner' || slides[1].url.includes('Chef_Sprinkling'))
+  ) {
+    return 'secondary';
+  }
+  return 'primary';
+}
+
 export function LuxuryHero() {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [rotationAngle, setRotationAngle] = useState(0);
-  const [viewMode, setViewMode] = useState<'primary' | 'secondary'>('primary');
+  const [viewMode, setViewMode] = useState<'primary' | 'secondary'>(() =>
+    getDefaultViewMode(HERO_SPICES[0])
+  );
   const [addedNotice, setAddedNotice] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -45,18 +57,18 @@ export function LuxuryHero() {
       ? formatPrice(currentSpice.price)
       : currentSpice.priceDisplay;
 
-  const stepAngle = 360 / HERO_SPICES.length;
+  const isBannerOrDish =
+    activeSlide?.backdrop === 'banner' || activeSlide?.backdrop === 'dish';
 
   const handleSelectSpice = (index: number) => {
-    const diff = index - selectedIndex;
-    setRotationAngle((prev) => prev + diff * stepAngle);
+    const nextSpice = HERO_SPICES[index];
     setSelectedIndex(index);
-    setViewMode('primary');
+    setViewMode(getDefaultViewMode(nextSpice));
   };
 
-  const handleManualRotate = (direction: 'cw' | 'ccw') => {
+  const handleStepSpice = (direction: 'next' | 'prev') => {
     const nextIndex =
-      direction === 'cw'
+      direction === 'next'
         ? (selectedIndex + 1) % HERO_SPICES.length
         : (selectedIndex - 1 + HERO_SPICES.length) % HERO_SPICES.length;
     handleSelectSpice(nextIndex);
@@ -80,12 +92,12 @@ export function LuxuryHero() {
   return (
     <section
       id="tasting-stage"
-      className="relative overflow-hidden pt-8 pb-14 sm:pt-10 sm:pb-16 md:py-16 bg-transparent text-[#FAF4E8]"
+      className="relative overflow-hidden pt-7 pb-12 sm:pt-9 sm:pb-14 md:py-12 bg-transparent text-[#FAF4E8]"
     >
-      {/* Subtle warm ambient illumination behind the kinetic platter */}
+      {/* Subtle warm ambient illumination behind the showcase stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FAF4E8]/8 blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FAF4E8]/6 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -94,120 +106,87 @@ export function LuxuryHero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Clean Editorial Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
-          <div className="inline-flex items-center gap-1.5 text-[#A8D5B5] text-[11px] font-semibold tracking-[0.18em] uppercase mb-3 font-montserrat">
+        <div className="text-center max-w-2xl mx-auto mb-7 md:mb-9">
+          <div className="inline-flex items-center gap-1.5 text-[#A8D5B5] text-[11px] font-semibold tracking-[0.18em] uppercase mb-2.5 font-montserrat">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t.hero.kicker}</span>
           </div>
-          <h1 className="font-montserrat text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FAF4E8] tracking-tight leading-[1.14] text-balance">
+          <h1 className="font-montserrat text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#FAF4E8] tracking-tight leading-[1.14] text-balance">
             {t.hero.title}
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#FAF4E8]/80 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#FAF4E8]/80 max-w-xl mx-auto leading-relaxed">
             {t.hero.description}
           </p>
         </div>
 
-        {/* 2-Column Showcase: Minimal Platter (Left) & Flavor Studio Specs (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Column 1: Clean Rotating Platter Stage */}
+        {/* 2-Column Showcase: Widescreen Showcase Frame (Left) & Tasting Specs Card (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+          {/* Column 1: Wide Showcase Banner Frame + Selector Pills + View Mode Toggle */}
           <div className="lg:col-span-7 flex flex-col items-center justify-center relative w-full">
-            {/* Viewport-contained Platter Container */}
-            <div className="relative w-[240px] h-[240px] min-[390px]:w-[290px] min-[390px]:h-[290px] sm:w-[370px] sm:h-[370px] md:w-[410px] md:h-[410px] max-w-full flex items-center justify-center">
-              {/* Quiet, fine-line circular halo */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-[#FAF4E8]/20 pointer-events-none"
-              />
-
-              {/* Central Inertial Spring Platter — Rotating Rim + Always-Upright Spice Studio Frame */}
-              <div className="relative w-[210px] h-[210px] min-[390px]:w-[255px] min-[390px]:h-[255px] sm:w-[330px] sm:h-[330px] md:w-[365px] md:h-[365px] rounded-full p-2 sm:p-2.5 flex items-center justify-center select-none">
-                {/* Rotating Earthenware Plate Rim (rolls tactilely while product photo stays upright) */}
+            {/* Widescreen Showcase Frame (2:1 matches official K&L banners edge-to-edge) */}
+            <div
+              onClick={() => setLightboxOpen(true)}
+              title="Click to inspect in 3.5x Macro Studio Lightbox"
+              className={`relative w-full aspect-[2/1] rounded-2xl overflow-hidden border border-[#FAF4E8]/18 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)] cursor-zoom-in group ${
+                isBannerOrDish
+                  ? 'bg-[#09160E]'
+                  : 'bg-[radial-gradient(ellipse_at_center,#FAF4E8_0%,#EFE5D4_68%,#E4D5BF_100%)]'
+              }`}
+            >
+              <AnimatePresence mode="wait">
                 <motion.div
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[#FAF4E8] border border-[#E7DAC8] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.42)] pointer-events-none"
-                  animate={{ rotate: rotationAngle }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 120,
-                    damping: 20,
-                    mass: 0.8,
-                  }}
+                  key={`${currentSpice.id}-${viewMode}`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 0.25 }}
+                  className="relative w-full h-full flex items-center justify-center"
                 >
-                  <div className="absolute inset-1.5 rounded-full border border-dashed border-[#D8C5AA]/75" />
-                  <span className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#6B1713]/75" />
+                  <Image
+                    src={
+                      activeSlide?.url ||
+                      currentSpice.secondaryImage ||
+                      currentSpice.dishImage ||
+                      '/assets/aistudio/K_L__2__1823f337.png'
+                    }
+                    alt={currentSpice.name}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 760px"
+                    quality={85}
+                    referrerPolicy="no-referrer"
+                    className={
+                      activeSlide?.backdrop === 'banner'
+                        ? 'object-contain object-center'
+                        : activeSlide?.backdrop === 'dish'
+                        ? `object-cover ${activeSlide?.focusClass || 'object-center'}`
+                        : activeSlide?.backdrop === 'cutout'
+                        ? 'object-contain mix-blend-multiply p-5 sm:p-8 drop-shadow-[0_14px_24px_rgba(53,22,14,0.16)]'
+                        : 'object-contain p-4 sm:p-6 drop-shadow-[0_14px_24px_rgba(53,22,14,0.18)]'
+                    }
+                  />
                 </motion.div>
+              </AnimatePresence>
 
-                {/* Upright Earthenware Plate Center (Never rotates upside down) */}
-                <div
-                  onClick={() => setLightboxOpen(true)}
-                  title="Click to inspect in 3.5x Macro Studio Lightbox"
-                  className={`relative z-10 w-full h-full rounded-full overflow-hidden border-3 sm:border-4 border-[#FAF4E8] shadow-inner ${
-                    activeSlide?.backdrop === 'banner'
-                      ? 'bg-[#13301C]'
-                      : 'bg-[radial-gradient(circle_at_center,#FAF4E8_0%,#EFE5D4_70%,#E4D5BF_100%)]'
-                  } cursor-zoom-in group`}
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${currentSpice.id}-${viewMode}`}
-                      initial={{ opacity: 0, scale: 0.94 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.04 }}
-                      transition={{ duration: 0.3 }}
-                      className={`w-full h-full relative flex items-center justify-center ${
-                        activeSlide?.backdrop === 'cutout'
-                          ? 'p-5 sm:p-8'
-                          : activeSlide?.backdrop === 'banner'
-                          ? 'p-2 sm:p-3'
-                          : ''
-                      }`}
-                    >
-                      <Image
-                        src={
-                          activeSlide?.url ||
-                          currentSpice.dishImage ||
-                          '/assets/aistudio/K_L_Jollof_Rice_Spice_Mix_eb8a7d11.png'
-                        }
-                        alt={currentSpice.name}
-                        fill
-                        priority
-                        sizes="(max-width: 640px) 260px, 365px"
-                        quality={85}
-                        referrerPolicy="no-referrer"
-                        className={
-                          activeSlide?.backdrop === 'cutout'
-                            ? 'object-contain mix-blend-multiply p-5 sm:p-8 drop-shadow-[0_12px_20px_rgba(53,22,14,0.16)]'
-                            : activeSlide?.backdrop === 'banner'
-                            ? 'object-contain p-2 sm:p-3'
-                            : `object-cover rounded-full ${activeSlide?.focusClass || 'object-center'}`
-                        }
-                      />
-                      {/* Gentle ceramic glaze sheen overlay */}
-                      <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none" />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Subtle Macro Zoom hover cue */}
-                  <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#FAF4E8] text-[10px] font-bold uppercase tracking-wider font-montserrat opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                    <ZoomIn className="w-3 h-3" />
-                    <span>Macro Zoom</span>
-                  </div>
-                </div>
+              {/* Subtle Macro Zoom hover cue */}
+              <div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#FAF4E8] text-[10px] font-bold uppercase tracking-wider font-montserrat opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                <ZoomIn className="w-3 h-3" />
+                <span>Macro Zoom</span>
               </div>
             </div>
 
-            {/* Single Clean Blend Selector Row + Optional Angle Toggle */}
-            <div className="mt-6 flex flex-col items-center gap-3 w-full">
-              <div className="flex items-center gap-1.5 sm:gap-2 max-w-full">
+            {/* Clean Blend Selector Row + Studio Jar / Kitchen Showcase Toggle */}
+            <div className="mt-5 flex flex-col items-center gap-2.5 w-full">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-full">
                 <button
-                  onClick={() => handleManualRotate('ccw')}
+                  onClick={() => handleStepSpice('prev')}
                   className="p-2 rounded-full text-[#FAF4E8]/80 hover:text-white hover:bg-[#FAF4E8]/12 transition-colors shrink-0"
                   aria-label="Previous spice"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
+                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 scrollbar-none">
                   {HERO_SPICES.map((spice, idx) => {
                     const localizedThumbnail = getLocalizedProduct(spice, language);
                     const isActive = selectedIndex === idx;
@@ -245,7 +224,7 @@ export function LuxuryHero() {
                 </div>
 
                 <button
-                  onClick={() => handleManualRotate('cw')}
+                  onClick={() => handleStepSpice('next')}
                   className="p-2 rounded-full text-[#FAF4E8]/80 hover:text-white hover:bg-[#FAF4E8]/12 transition-colors shrink-0"
                   aria-label="Next spice"
                 >
@@ -254,7 +233,7 @@ export function LuxuryHero() {
               </div>
 
               {currentSpice.secondaryImage && currentSpice.secondaryImage !== currentSpice.dishImage && (
-                <div className="inline-flex items-center gap-3 text-[11px] font-medium text-[#FAF4E8]/70">
+                <div className="inline-flex items-center gap-3 text-[11px] font-medium text-[#FAF4E8]/75">
                   <button
                     onClick={() => setViewMode('primary')}
                     className={`transition-colors ${
@@ -263,7 +242,7 @@ export function LuxuryHero() {
                         : 'hover:text-[#FAF4E8]'
                     }`}
                   >
-                    {currentSlides[0]?.label || 'Studio Jar'}
+                    {currentSlides[0]?.label || 'K&L Studio Jar'}
                   </button>
                   <span aria-hidden="true" className="text-[#FAF4E8]/30">·</span>
                   <button
@@ -274,7 +253,7 @@ export function LuxuryHero() {
                         : 'hover:text-[#FAF4E8]'
                     }`}
                   >
-                    {currentSlides[1]?.label || 'Showcase & Detail'}
+                    {currentSlides[1]?.label || 'K&L Kitchen Showcase'}
                   </button>
                 </div>
               )}
@@ -362,7 +341,7 @@ export function LuxuryHero() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Clean Two-Action Footer: Primary Burgundy + Secondary Botanical Green */}
+            {/* Clean Two-Action Footer: Primary Burgundy + Outlined Bag Button */}
             <div className="space-y-2.5">
               <button
                 onClick={handleDirectWhatsAppBuy}
@@ -393,7 +372,7 @@ export function LuxuryHero() {
         </div>
       </div>
 
-      {/* Macro Inspection Lightbox for Hero Platter */}
+      {/* Macro Inspection Lightbox for Hero Showcase */}
       <ProductMacroLightbox
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
