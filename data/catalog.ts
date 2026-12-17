@@ -251,7 +251,12 @@ export const CATALOG: ProductSKU[] = [
     origin: 'Kano State, Nigeria',
     isHero: false,
     dishImage: '/images/studio_chilli_powder_1795090973495.jpg',
-    secondaryImage: '/assets/aistudio/Chef_Sprinkling_Habanero_into_Stew_d11047c1.png',
+    secondaryImage: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_3_156616a6.jpeg',
+    extraImage: {
+      url: '/assets/aistudio/image_d287834d.png',
+      label: 'Kano Chili Harvest Sacks',
+      note: 'Sun-dried Northern Nigerian red chilies aggregated in woven farm-gate sacks before cold milling.',
+    },
   },
   {
     id: 'sku-ginger-slices',
@@ -341,6 +346,50 @@ export const CATALOG: ProductSKU[] = [
     dishImage: '/images/studio_turmeric_roots_1795090935336.jpg',
     secondaryImage: '/assets/aistudio/K_L_fde72945.png',
   },
+  {
+    id: 'sku-dried-hibiscus',
+    slug: 'dried-hibiscus-petals-zobo',
+    name: 'Dried Hibiscus Petals (Zobo)',
+    subtitle: 'Whole ruby-crimson sun-cured Nigerian Karkade calyces',
+    packaging: 'Bulk Sack (Kg)',
+    category: 'Bulk & Export',
+    price: null,
+    priceDisplay: 'B2B Quote Only',
+    heatIndex: 0,
+    heatLabel: 'Tart & Floral (0/5)',
+    commercialTarget: 'Beverage & Infusion Packers',
+    description:
+      'Hand-harvested whole deep crimson Hibiscus sabdariffa calyces (Zobo) sorted clean of stems and sun-dried to export moisture standards. Prized for botanical teas, concentrates, and natural ruby colorants.',
+    tastingNotes: ['Cranberry Tartness', 'Crimson Floral', 'Clean Citrus Tang', 'Long Finish'],
+    aromaProfile: 'Bright berry tang with deep sun-dried hibiscus blossom notes.',
+    pairingDish: 'Hibiscus Tea Blends, Spiced Zobo Concentrates, Botanical Infusions & Extracts',
+    origin: 'Katsina & Kano Botanical Plains, Nigeria',
+    isHero: false,
+    dishImage: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_1_a7611adf.jpeg',
+    secondaryImage: '/assets/aistudio/K_L_fde72945.png',
+  },
+  {
+    id: 'sku-whole-dried-chilies',
+    slug: 'sun-dried-red-chili-sacks',
+    name: 'Sun-Dried Red Chili Pods',
+    subtitle: 'Export-grade whole Northern Shombo & bird’s eye chilies in bulk sacks',
+    packaging: 'Bulk Sack (Kg)',
+    category: 'Bulk & Export',
+    price: null,
+    priceDisplay: 'B2B Quote Only',
+    heatIndex: 4,
+    heatLabel: 'Pungent & Fiery (4/5)',
+    commercialTarget: 'Industrial Millers & Food Processors',
+    description:
+      'High-capsaicin Northern Nigerian red chilies sun-cured outdoors in crisp agricultural sacks. Packed for commercial spice grinders, hot sauce makers, and bulk culinary distributors.',
+    tastingNotes: ['Clean Capsaicin Fire', 'Sun-Toasted Pod', 'Bright Capsicum', 'Sharp Lingering Heat'],
+    aromaProfile: 'Vibrant sun-dried chili skins with sharp aromatic warmth.',
+    pairingDish: 'Commercial Spice Milling, Industrial Sauces, Capsaicin Extraction & Wholesale Pantry',
+    origin: 'Kano & Jigawa Pepper Belt, Nigeria',
+    isHero: false,
+    dishImage: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_3_156616a6.jpeg',
+    secondaryImage: '/assets/aistudio/image_d287834d.png',
+  },
 ];
 
 export interface ProductImageSlide {
@@ -391,6 +440,9 @@ function resolveFocusClass(url: string): string {
   if (url.includes('K_L_Jollof_Rice_Spice_Mix')) {
     return 'object-[56%_40%]';
   }
+  if (url.includes('image_d287834d')) {
+    return 'object-[18%_55%] scale-[1.15] origin-left';
+  }
   return 'object-center';
 }
 
@@ -425,6 +477,10 @@ export function getProductImages(product: ProductSKU): ProductImageSlide[] {
         ? '100g Sealed Pouch'
         : secBackdrop === 'banner'
         ? 'K&L Kitchen Showcase'
+        : product.secondaryImage.includes('MR_NELSON_FOR_K_AND_L_SITE_3')
+        ? 'Whole Dried Chilies'
+        : product.secondaryImage.includes('image_d287834d')
+        ? 'Farm-Gate Chili Sacks'
         : product.secondaryImage.includes('Chef_Sprinkling')
         ? 'Chef in Action'
         : product.secondaryImage.includes('Habanero_pepper_2')

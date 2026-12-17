@@ -355,6 +355,58 @@ const PRODUCT_TRANSLATIONS: Record<
       pairingDish: 'Extraction de principes actifs, colorants naturels et meunerie de gros',
     },
   },
+  'sku-dried-hibiscus': {
+    de: {
+      name: 'Getrocknete Hibiskusblüten (Zobo)',
+      subtitle: 'Ganze rubinrote sonnengetrocknete nigerianische Karkade-Kelche',
+      category: 'Großhandel & Export',
+      packaging: 'Großgebinde / Sack (Kg)',
+      heatLabel: 'Fruchtig & Blumig (0/5)',
+      description:
+        'Handverlesene tiefrote Hibiscus-sabdariffa-Kelche, sauber entstielt und auf Exportfeuchte sonnengetrocknet. Ideal für Kräutertees, Zobo-Getränke und natürliche Farbstoffe.',
+      tastingNotes: ['Herb-Fruchtige Säure', 'Rubinrote Blüte', 'Zitrusfrische', 'Klarer Abgang'],
+      aromaProfile: 'Spritzige Beerenfrucht mit intensiver sonnengetrockneter Hibiskusnote.',
+      pairingDish: 'Teemischungen, Zobo-Konzentrate, Botanische Aufgüsse & Getränkeindustrie',
+    },
+    fr: {
+      name: 'Fleurs d’Hibiscus Séchées (Bissap / Zobo)',
+      subtitle: 'Calices rubis entiers séchés au soleil de qualité export',
+      category: 'Vrac & Export',
+      packaging: 'Sac vrac (Kg)',
+      heatLabel: 'Acidulé & Floral (0/5)',
+      description:
+        'Calices entiers d’Hibiscus sabdariffa triés à la main sans tiges ni impuretés. Référence premium pour infusions, sirops de bissap et colorants botaniques naturels.',
+      tastingNotes: ['Acidulé Canneberge', 'Fleur Rubis', 'Éclat d’Agrumes', 'Finale Pure'],
+      aromaProfile: 'Baies rouges acidulées et notes florales solaires.',
+      pairingDish: 'Infusions d’hibiscus, concentrés de bissap, brasseries et extraits naturels',
+    },
+  },
+  'sku-whole-dried-chilies': {
+    de: {
+      name: 'Ganze Getrocknete Rote Chilischoten',
+      subtitle: 'Exportreife nordnigerianische Shombo- & Vogelaugenchilis im Großsack',
+      category: 'Großhandel & Export',
+      packaging: 'Großgebinde / Sack (Kg)',
+      heatLabel: 'Stechend & Feurig (4/5)',
+      description:
+        'Capsaicinreiche rote Chilis aus Nordnigeria, offen auf Farmflächen sonnengetrocknet und in gewebten Agrarsäcken für Gewürzmühlen und Großverarbeiter verpackt.',
+      tastingNotes: ['Reines Capsaicin', 'Sonnengeröstete Schote', 'Kräftige Schärfe', 'Sauberer Abgang'],
+      aromaProfile: 'Lebendige getrocknete Chilischoten mit intensiver Würze.',
+      pairingDish: 'Gewerbliche Gewürzmahlung, Saucenherstellung & Großhandel',
+    },
+    fr: {
+      name: 'Piments Rouges Entiers Séchés au Soleil',
+      subtitle: 'Piments Shombo et œil d’oiseau du Nord en sacs agricoles d’exportation',
+      category: 'Vrac & Export',
+      packaging: 'Sac vrac (Kg)',
+      heatLabel: 'Vif & Ardent (4/5)',
+      description:
+        'Piments rouges du nord du Nigéria séchés au soleil en plein air et conditionnés en sacs de gros pour les meuneries d’épices et fabricants de sauces.',
+      tastingNotes: ['Capsaïcine Franche', 'Gousse Solaire', 'Chaleur Vive', 'Persistance Nette'],
+      aromaProfile: 'Peaux de piment séchées au soleil et chaleur franche.',
+      pairingDish: 'Mouture industrielle, sauces piquantes et distribution en gros',
+    },
+  },
 };
 
 export function getLocalizedProduct(product: ProductSKU, lang: Language): ProductSKU {

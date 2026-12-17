@@ -658,7 +658,11 @@ export default function MediaAndKitchenPage() {
                           sizes="(max-width: 768px) 100vw, 33vw"
                           quality={80}
                           referrerPolicy="no-referrer"
-                          className="object-cover"
+                          className={
+                            clip.image.includes('image_d287834d')
+                              ? 'object-cover object-[18%_55%] scale-[1.15] origin-left'
+                              : 'object-cover'
+                          }
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-semibold text-[#FAF4E8]">

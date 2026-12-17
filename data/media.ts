@@ -327,4 +327,37 @@ export const HARVEST_CLIPS: HarvestClip[] = [
       'Every harvested rhizome lot is hand-snapped at the intake dock to inspect deep terracotta-orange core saturation before curing or stone milling.',
     linkedProductId: 'sku-turmeric-roots',
   },
+  {
+    id: 'clip-chili-sacks-kano',
+    title: 'Kano Open-Field Red Chili Sack Aggregation',
+    region: 'Kano & Jigawa Pepper Belt',
+    duration: '1:18 Field Dispatch',
+    metricBadge: '100% Sun-Dried Sacks',
+    image: '/assets/aistudio/image_d287834d.png',
+    summary:
+      'Rows of woven agricultural sacks filled with bright crimson northern chilies cured under direct dry-season Sahel sunlight before weighing and batch tagging.',
+    linkedProductId: 'sku-whole-dried-chilies',
+  },
+  {
+    id: 'clip-chili-pods-lot',
+    title: 'Whole Shombo & Bird’s Eye Chili Sorting',
+    region: 'Kaduna & Kano Aggregation Hubs',
+    duration: '0:54 QC Lot Inspection',
+    metricBadge: 'High Capsaicin Grade',
+    image: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_3_156616a6.jpeg',
+    summary:
+      'Close-up inspection of ripe sun-cured red pepper pods verified for low moisture, stem removal, and natural essential oil density prior to cold stone milling.',
+    linkedProductId: 'sku-chilli-powder',
+  },
+  {
+    id: 'clip-hibiscus-katsina',
+    title: 'Ruby Hibiscus (Zobo) Calyx Harvest & Bagging',
+    region: 'Katsina & Kano Botanical Plains',
+    duration: '1:08 Export Lot Audit',
+    metricBadge: 'Grade-A Ruby Calyces',
+    image: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_1_a7611adf.jpeg',
+    summary:
+      'Deep crimson Hibiscus sabdariffa petals harvested whole and sun-cured in ventilated sacks for botanical teas, Zobo infusions, and European beverage packers.',
+    linkedProductId: 'sku-dried-hibiscus',
+  },
 ];

@@ -254,7 +254,7 @@ export function BrandHeritage() {
           </div>
 
           {/* Official Full-Range K&L Botanical Collection Visual */}
-          <div className="max-w-4xl mx-auto mb-8 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-[#14321D] relative aspect-[2/1]">
+          <div className="max-w-4xl mx-auto mb-6 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-[#14321D] relative aspect-[2/1]">
             <Image
               src="/assets/aistudio/K_L_fde72945.png"
               alt="K&L Spices Full Pantry Range — Pepper Soup, Yaji Suya, Nigerian Native Soup & Dried Yellow Habanero"
@@ -264,6 +264,74 @@ export function BrandHeritage() {
               referrerPolicy="no-referrer"
               className="object-cover"
             />
+          </div>
+
+          {/* Authentic Nigerian Farm-Gate Bulk Commodities Showcase */}
+          <div className="max-w-4xl mx-auto mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              {
+                commodity: 'Sun-Dried Red Chili Pods (Bulk Sack Kg)',
+                title: 'Kano Bulk Chili Sacks',
+                region: 'Kano & Jigawa Harvest Plains',
+                tag: 'Farm-Gate Sacks',
+                image: '/assets/aistudio/image_d287834d.png',
+                imgClass: 'object-cover object-[18%_55%] scale-[1.16] origin-left group-hover:scale-[1.22]',
+              },
+              {
+                commodity: 'Sun-Dried Red Chili Pods (Bulk Sack Kg)',
+                title: 'Whole Sun-Dried Red Chilies',
+                region: 'Northern Bird’s Eye & Shombo Lots',
+                tag: 'High Capsaicin',
+                image: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_3_156616a6.jpeg',
+                imgClass: 'object-cover object-center group-hover:scale-105',
+              },
+              {
+                commodity: 'Dried Hibiscus Petals / Zobo (Bulk Sack Kg)',
+                title: 'Dried Hibiscus Petals (Zobo)',
+                region: 'Katsina & Kano Botanical Plains',
+                tag: 'Export Calyces',
+                image: '/assets/aistudio/MR_NELSON_FOR_K_AND_L_SITE_1_a7611adf.jpeg',
+                imgClass: 'object-cover object-center group-hover:scale-105',
+              },
+            ].map((item) => {
+              const isSelected = selectedCommodity === item.commodity;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => setSelectedCommodity(item.commodity)}
+                  className={`group text-left rounded-2xl overflow-hidden bg-[#14321D] border transition-all shadow-md ${
+                    isSelected
+                      ? 'border-[#FAF4E8] ring-2 ring-[#6B1713] shadow-xl'
+                      : 'border-white/20 hover:border-[#A8D5B5]'
+                  }`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 290px"
+                      quality={80}
+                      referrerPolicy="no-referrer"
+                      className={`${item.imgClass} transition-transform duration-500`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                    <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#6B1713] text-[#FAF4E8] text-[10px] font-bold uppercase tracking-wider font-montserrat shadow-xs">
+                      {item.tag}
+                    </span>
+                    <div className="absolute bottom-2.5 left-3 right-3 text-[#FAF4E8]">
+                      <span className="block text-[10px] text-[#A8D5B5] font-semibold">
+                        {item.region}
+                      </span>
+                      <span className="block font-montserrat text-xs sm:text-sm font-bold leading-snug">
+                        {item.title}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           <form
@@ -284,6 +352,8 @@ export function BrandHeritage() {
                 className="w-full rounded-xl border border-[#E7DAC8] bg-white p-3 text-xs sm:text-sm text-[#35160E] focus:outline-hidden focus:ring-2 focus:ring-[#6B1713]/30"
               >
                 <option value="Dried Ginger Slices (Bulk Sack Kg)">Dried Ginger Slices (Bulk Sack Kg)</option>
+                <option value="Sun-Dried Red Chili Pods (Bulk Sack Kg)">Sun-Dried Red Chili Pods (Bulk Sack Kg)</option>
+                <option value="Dried Hibiscus Petals / Zobo (Bulk Sack Kg)">Dried Hibiscus Petals / Zobo (Bulk Sack Kg)</option>
                 <option value="White Pepper Seeds (Bulk Sack Kg)">White Pepper Seeds (Bulk Sack Kg)</option>
                 <option value="Black Pepper Seeds (Bulk Sack Kg)">Black Pepper Seeds (Bulk Sack Kg)</option>
                 <option value="Whole Turmeric Roots (Bulk Sack Kg)">Whole Turmeric Roots (Bulk Sack Kg)</option>
